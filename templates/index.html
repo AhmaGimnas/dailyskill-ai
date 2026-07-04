@@ -2,109 +2,122 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>DailySkill AI - Asisten Belajar Adaptif & Analisis Dokumen</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; }
         .materi-text { white-space: pre-line; }
+        /* Memperhalus scroll di HP */
+        html { scroll-behavior: smooth; }
     </style>
 </head>
 <body class="bg-slate-50 min-h-screen text-slate-800">
 
-    <header class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md">
-        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+    <!-- Header / Navbar -->
+    <header class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-3 md:py-4 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-0">
             <div class="flex items-center space-x-2">
                 <span class="text-2xl">🎯</span>
                 <h1 class="text-xl font-bold tracking-wide">DailySkill AI</h1>
             </div>
-            <span class="text-xs bg-white/20 border border-white/30 px-3 py-1 rounded-full font-medium">✨ RAG & Adaptive Learning Level</span>
+            <span class="text-[10px] sm:text-xs bg-white/20 border border-white/30 px-3 py-1 rounded-full font-medium text-center">
+                ✨ RAG & Adaptive Learning Level
+            </span>
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 py-6 md:py-8 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
         
-        <div class="md:col-span-1 bg-white p-6 rounded-2xl shadow-sm border border-slate-100 h-fit sticky top-6">
+        <!-- Kolom Kiri: Form Input -->
+        <!-- Perbaikan: Form jadi relative di HP, dan sticky di Laptop (md:sticky) -->
+        <div class="md:col-span-1 bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-slate-100 h-fit relative md:sticky md:top-24">
             <h2 class="text-lg font-semibold text-slate-900 mb-1">Target Belajar Hari Ini</h2>
             <p class="text-xs text-slate-500 mb-5">Sesuaikan materi, level kamu, atau upload presentasi kuliahmu!</p>
 
             <form id="planForm" class="space-y-4" enctype="multipart/form-data">
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Topik / Materi Kuliah</label>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Topik / Materi Kuliah</label>
+                    <!-- Perbaikan: text-base di HP agar tidak auto-zoom iOS, text-sm di Desktop -->
                     <input type="text" id="topik" name="topik" required
-                        class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                        placeholder="Contoh: Pengantar Neural Network">
+                        class="w-full px-3 py-2.5 md:py-2 border border-slate-200 rounded-lg text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-shadow"
+                        placeholder="Contoh: Neural Network">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Tingkat Pemahaman Kamu</label>
-                    <select id="level_pemahaman" name="level_pemahaman" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white font-medium text-indigo-700">
-                        <option value="Pemula / Awam (Mulai dari nol)">👶 Pemula / Awam (Mulai dari nol)</option>
-                        <option value="Menengah (Sudah paham dasar)" selected>🧑‍🎓 Menengah (Sudah paham dasar)</option>
-                        <option value="Mahir / Ahli (Pendalam & Studi Kasus)">🚀 Mahir / Ahli (Studi Kasus Lanjut)</option>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Tingkat Pemahaman Kamu</label>
+                    <select id="level_pemahaman" name="level_pemahaman" class="w-full px-3 py-2.5 md:py-2 border border-slate-200 rounded-lg text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white font-medium text-indigo-700 transition-shadow">
+                        <option value="Pemula / Awam (Mulai dari nol)">👶 Pemula / Awam</option>
+                        <option value="Menengah (Sudah paham dasar)" selected>🧑‍🎓 Menengah</option>
+                        <option value="Mahir / Ahli (Pendalam & Studi Kasus)">🚀 Mahir / Ahli</option>
                     </select>
                 </div>
 
                 <div class="p-3 bg-indigo-50/50 rounded-xl border border-dashed border-indigo-200">
-                    <label class="block text-xs font-bold uppercase tracking-wider text-indigo-900 mb-1">📎 Upload Dokumen Kuliah (Opsional)</label>
-                    <p class="text-[11px] text-indigo-600 mb-2">Upload file presentasi/modul (PDF, Word, TXT) agar AI membedah isinya untukmu.</p>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-indigo-900 mb-1">📎 Upload Dokumen (Opsional)</label>
+                    <p class="text-[10px] md:text-[11px] text-indigo-600 mb-2 leading-relaxed">Upload file presentasi/modul (PDF, Word, TXT) agar AI membedah isinya.</p>
                     <input type="file" id="file_materi" name="file_materi" accept=".pdf,.docx,.txt"
-                        class="block w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-100 file:text-indigo-700 hover:file:bg-indigo-200 cursor-pointer">
+                        class="block w-full text-xs text-slate-500 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-100 file:text-indigo-700 hover:file:bg-indigo-200 cursor-pointer w-full overflow-hidden">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Waktu Tersedia</label>
-                    <select id="durasi" name="durasi" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Waktu Tersedia</label>
+                    <select id="durasi" name="durasi" class="w-full px-3 py-2.5 md:py-2 border border-slate-200 rounded-lg text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white transition-shadow">
                         <option value="1 Jam">1 Jam (Sesi Cepat)</option>
                         <option value="2 Jam" selected>2 Jam (Fokus Standar)</option>
                         <option value="3 Jam">3 Jam (Belajar Mendalam)</option>
-                        <option value="4 Jam">4 Jam (Maraton + Istirahat)</option>
+                        <option value="4 Jam">4 Jam (Maraton)</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Gaya Belajar</label>
-                    <select id="gaya_belajar" name="gaya_belajar" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Gaya Belajar</label>
+                    <select id="gaya_belajar" name="gaya_belajar" class="w-full px-3 py-2.5 md:py-2 border border-slate-200 rounded-lg text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white transition-shadow">
                         <option value="Membaca Teori & Konseptual">📖 Membaca Teori & Konseptual</option>
-                        <option value="Latihan Soal & Review">✍️ Latihan Soal & Review (Kuis Interaktif)</option>
+                        <option value="Latihan Soal & Review">✍️ Latihan Soal & Review (Kuis)</option>
                         <option value="Praktik & Coding Langsung">💻 Praktik & Coding Langsung</option>
                     </select>
                 </div>
 
                 <button type="submit" id="submitBtn"
-                    class="w-full mt-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-medium py-2.5 px-4 rounded-xl shadow-md transition duration-200 flex items-center justify-center space-x-2">
+                    class="w-full mt-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-medium py-3.5 md:py-2.5 px-4 rounded-xl shadow-md shadow-indigo-200 transition duration-200 flex items-center justify-center space-x-2">
                     <span>✨ Buat Agenda & Analisis File</span>
                 </button>
             </form>
         </div>
 
-        <div class="md:col-span-2 space-y-6">
+        <!-- Kolom Kanan: Hasil Output Agenda -->
+        <div class="md:col-span-2 space-y-5 md:space-y-6" id="outputArea">
             
-            <div id="emptyState" class="bg-white p-12 rounded-2xl border border-dashed border-slate-200 text-center">
+            <div id="emptyState" class="bg-white p-8 md:p-12 rounded-2xl border border-dashed border-slate-200 text-center">
                 <div class="text-4xl mb-3">🗓️</div>
                 <h3 class="font-medium text-slate-700">Belum Ada Agenda Terjadwal</h3>
-                <p class="text-sm text-slate-400 mt-1">Isi form, pilih tingkat pemahamanmu, atau upload dokumen untuk mulai belajar!</p>
+                <p class="text-xs md:text-sm text-slate-400 mt-2">Isi form di atas, pilih tingkat pemahamanmu, atau upload dokumen untuk mulai belajar!</p>
             </div>
 
-            <div id="loadingState" class="hidden bg-white p-12 rounded-2xl border border-slate-100 text-center space-y-3">
-                <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-indigo-500 border-t-transparent"></div>
-                <p class="text-sm font-medium text-slate-600 animate-pulse">DailySkill AI sedang membaca dokumenmu & menyusun materi adaptif...</p>
+            <div id="loadingState" class="hidden bg-white p-8 md:p-12 rounded-2xl border border-slate-100 text-center space-y-4 shadow-sm">
+                <div class="inline-block animate-spin rounded-full h-10 w-10 border-4 border-indigo-200 border-t-indigo-600"></div>
+                <p class="text-xs md:text-sm font-medium text-indigo-600 animate-pulse">DailySkill AI sedang membaca dokumen & menyusun materi adaptif...</p>
             </div>
 
-            <div id="resultContainer" class="hidden space-y-6">
-                <div class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white p-6 rounded-2xl shadow-sm">
-                    <span class="text-xs font-semibold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-md">Total Durasi: <span id="outDurasi"></span></span>
-                    <h2 id="outJudul" class="text-xl font-bold mt-2"></h2>
+            <div id="resultContainer" class="hidden space-y-5 md:space-y-6">
+                <!-- Banner Judul -->
+                <div class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white p-5 md:p-6 rounded-2xl shadow-md">
+                    <span class="text-[10px] md:text-xs font-semibold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-md inline-block mb-2">Total Durasi: <span id="outDurasi"></span></span>
+                    <h2 id="outJudul" class="text-lg md:text-xl font-bold leading-tight"></h2>
                 </div>
 
+                <!-- Daftar Timeline Sesi -->
                 <div class="space-y-4" id="timelineContainer"></div>
 
-                <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl flex items-start space-x-3">
-                    <span class="text-xl">💡</span>
+                <!-- Tips & Saran -->
+                <div class="bg-amber-50 border border-amber-200 p-4 md:p-5 rounded-xl flex items-start space-x-3 shadow-sm">
+                    <span class="text-xl md:text-2xl mt-0.5">💡</span>
                     <div>
-                        <h4 class="text-xs font-bold text-amber-800 uppercase tracking-wider">Tips Sukses AI</h4>
-                        <p id="outTips" class="text-sm text-amber-900 mt-0.5"></p>
+                        <h4 class="text-[11px] md:text-xs font-bold text-amber-800 uppercase tracking-wider">Tips Sukses AI</h4>
+                        <p id="outTips" class="text-xs md:text-sm text-amber-900 mt-1 leading-relaxed"></p>
                     </div>
                 </div>
             </div>
@@ -123,19 +136,24 @@
             const loadingState = document.getElementById('loadingState');
             const resultContainer = document.getElementById('resultContainer');
             const timelineContainer = document.getElementById('timelineContainer');
+            const outputArea = document.getElementById('outputArea');
 
-            // Kita gunakan FormData agar bisa mengirim teks DAN file sekaligus!
             const formElement = document.getElementById('planForm');
             const formData = new FormData(formElement);
 
             btn.disabled = true;
-            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            btn.innerHTML = `<div class="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div> <span>Memproses...</span>`;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
             emptyState.classList.add('hidden');
             resultContainer.classList.add('hidden');
             loadingState.classList.remove('hidden');
 
+            // Scroll mulus ke area loading (sangat membantu di HP)
+            if (window.innerWidth < 768) {
+                outputArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
             try {
-                // Kirim via fetch tanpa header Content-Type agar browser otomatis mengatur boundary multipart/form-data
                 const response = await fetch('/api/generate-plan', {
                     method: 'POST',
                     body: formData
@@ -165,24 +183,24 @@
                             let kuisHTML = `<div class="space-y-6 mt-4">`;
                             sesi.soal_kuis.forEach((soal, soalIndex) => {
                                 kuisHTML += `
-                                    <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm space-y-3" id="box_soal_${sesiIndex}_${soalIndex}">
-                                        <p class="font-semibold text-sm text-slate-800"><span class="text-indigo-600 font-bold">${soalIndex + 1}.</span> ${soal.pertanyaan}</p>
-                                        <div class="space-y-2 mt-2">
+                                    <div class="p-4 md:p-5 bg-white rounded-xl border border-slate-200 shadow-sm space-y-4" id="box_soal_${sesiIndex}_${soalIndex}">
+                                        <p class="font-semibold text-[13px] md:text-sm text-slate-800 leading-relaxed"><span class="text-indigo-600 font-bold">${soalIndex + 1}.</span> ${soal.pertanyaan}</p>
+                                        <div class="space-y-2.5">
                                 `;
                                 
                                 soal.pilihan.forEach((pilihanTeks) => {
                                     let hurufPilihan = pilihanTeks.charAt(0).toUpperCase();
                                     kuisHTML += `
-                                        <label class="flex items-center space-x-3 p-2.5 rounded-lg border border-slate-100 hover:bg-indigo-50/50 cursor-pointer text-xs md:text-sm text-slate-700 transition">
-                                            <input type="radio" name="kuis_${sesiIndex}_${soalIndex}" value="${hurufPilihan}" class="text-indigo-600 focus:ring-indigo-500 h-4 w-4">
-                                            <span>${pilihanTeks}</span>
+                                        <label class="flex items-start space-x-3 p-3 rounded-xl border border-slate-100 hover:bg-indigo-50/50 hover:border-indigo-200 cursor-pointer text-[13px] md:text-sm text-slate-700 transition">
+                                            <input type="radio" name="kuis_${sesiIndex}_${soalIndex}" value="${hurufPilihan}" class="mt-0.5 text-indigo-600 focus:ring-indigo-500 h-4 w-4 shrink-0">
+                                            <span class="leading-relaxed">${pilihanTeks}</span>
                                         </label>
                                     `;
                                 });
 
                                 kuisHTML += `
                                         </div>
-                                        <div id="pembahasan_${sesiIndex}_${soalIndex}" class="hidden mt-3 p-3 rounded-lg text-xs md:text-sm leading-relaxed border font-medium"></div>
+                                        <div id="pembahasan_${sesiIndex}_${soalIndex}" class="hidden mt-4 p-3.5 rounded-xl text-xs md:text-sm leading-relaxed border font-medium"></div>
                                     </div>
                                 `;
                             });
@@ -190,39 +208,41 @@
                             kuisHTML += `
                                     <div id="skor_area_${sesiIndex}" class="hidden p-4 rounded-xl text-center font-bold text-sm md:text-base"></div>
                                     <button type="button" onclick="evaluasiKuis(${sesiIndex})" 
-                                        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow transition text-sm flex items-center justify-center space-x-2">
+                                        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3.5 md:py-2.5 px-4 rounded-xl shadow transition text-sm flex items-center justify-center space-x-2">
                                         <span>📝 Cek Nilai & Pembahasan</span>
                                     </button>
                                 </div>
                             `;
                             kontenHTML = kuisHTML;
                         } else {
-                            kontenHTML = `<div class="mt-3 p-4 bg-slate-50 rounded-lg border border-slate-200 text-xs md:text-sm text-slate-700 font-mono leading-relaxed materi-text">${sesi.materi_konten || "Tidak ada materi khusus untuk sesi ini."}</div>`;
+                            kontenHTML = `<div class="mt-3 p-4 md:p-5 bg-slate-50 rounded-xl border border-slate-200 text-xs md:text-sm text-slate-700 font-mono leading-relaxed materi-text overflow-x-auto shadow-inner">${sesi.materi_konten || "Tidak ada materi khusus untuk sesi ini."}</div>`;
                         }
 
+                        // Perbaikan Layout Kartu Sesi untuk Layar Kecil (Mobile)
                         const cardHTML = `
-                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm transition duration-150 space-y-3">
-                                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                                    <div class="space-y-1">
-                                        <div class="flex items-center space-x-2">
-                                            <span class="text-xs font-bold text-slate-400">#0${sesiIndex + 1}</span>
-                                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${badgeColor}">${sesi.tipe}</span>
+                            <div class="bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-sm transition duration-150">
+                                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                                    <div class="space-y-2 flex-1">
+                                        <div class="flex items-center space-x-2 flex-wrap gap-y-1">
+                                            <span class="text-[11px] md:text-xs font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">#0${sesiIndex + 1}</span>
+                                            <span class="text-[10px] md:text-xs font-semibold px-2.5 py-0.5 rounded-full ${badgeColor}">${sesi.tipe}</span>
                                         </div>
-                                        <h3 class="font-semibold text-slate-800 text-base">${sesi.aktivitas}</h3>
-                                        <p class="text-xs text-slate-500">🎯 <span class="font-medium">Target:</span> ${sesi.target_output}</p>
+                                        <h3 class="font-bold text-slate-800 text-sm md:text-base leading-snug">${sesi.aktivitas}</h3>
+                                        <p class="text-[11px] md:text-xs text-slate-500 leading-relaxed">🎯 <span class="font-medium text-slate-600">Target:</span> ${sesi.target_output}</p>
                                     </div>
-                                    <div class="bg-slate-50 px-3 py-2 rounded-lg text-right h-fit whitespace-nowrap">
-                                        <span class="text-xs text-slate-400 block font-medium">Waktu</span>
-                                        <span class="text-sm font-bold text-slate-700">${sesi.waktu}</span>
+                                    
+                                    <div class="bg-slate-50 px-3 py-2 rounded-xl border border-slate-100 text-left sm:text-right w-fit shrink-0">
+                                        <span class="text-[10px] md:text-xs text-slate-400 block font-medium mb-0.5">Waktu Sesi</span>
+                                        <span class="text-xs md:text-sm font-bold text-slate-700 tracking-wide">${sesi.waktu}</span>
                                     </div>
                                 </div>
 
-                                <details class="group border-t border-slate-100 pt-3 mt-3" ${adaKuis ? 'open' : ''}>
-                                    <summary class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer list-none flex items-center justify-between">
+                                <details class="group border-t border-slate-100 pt-4 mt-4" ${adaKuis ? 'open' : ''}>
+                                    <summary class="text-xs md:text-sm font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer list-none flex items-center justify-between p-2 -m-2 rounded-lg hover:bg-indigo-50/50 transition">
                                         <span class="flex items-center space-x-1.5">
-                                            <span>${adaKuis ? '📝 Buka / Tutup Kuis Evaluasi Sesi Ini' : '📖 Buka Materi / Latihan Sesi Ini'}</span>
+                                            <span>${adaKuis ? '📝 Buka/Tutup Kuis Evaluasi' : '📖 Buka/Tutup Materi Belajar'}</span>
                                         </span>
-                                        <span class="transition group-open:rotate-180">▼</span>
+                                        <span class="transition-transform duration-200 group-open:rotate-180 text-indigo-400">▼</span>
                                     </summary>
                                     ${kontenHTML}
                                 </details>
@@ -239,13 +259,14 @@
                     emptyState.classList.remove('hidden');
                 }
             } catch (error) {
-                alert("Tidak dapat terhubung ke server. Pastikan app.py sedang berjalan!");
+                alert("Tidak dapat terhubung ke server. Pastikan koneksi internet stabil.");
                 console.error(error);
                 loadingState.classList.add('hidden');
                 emptyState.classList.remove('hidden');
             } finally {
                 btn.disabled = false;
-                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                btn.innerHTML = `<span>✨ Buat Agenda & Analisis File</span>`;
+                btn.classList.remove('opacity-80', 'cursor-not-allowed');
             }
         });
 
@@ -277,13 +298,13 @@
 
                 if (jawabanDipilih === kunciJawaban) {
                     totalBenar++;
-                    boxSoal.classList.add('border-emerald-500', 'bg-emerald-50/20');
-                    boxPembahasan.className = "mt-3 p-3 rounded-lg text-xs md:text-sm leading-relaxed border font-medium bg-emerald-100/80 border-emerald-300 text-emerald-900";
-                    boxPembahasan.innerHTML = `<strong>🎉 JAWABANMU BENAR (${jawabanDipilih})!</strong><br><span class="text-xs mt-1 block">${soal.pembahasan}</span>`;
+                    boxSoal.classList.add('border-emerald-500', 'bg-emerald-50/30');
+                    boxPembahasan.className = "mt-4 p-3.5 rounded-xl text-xs md:text-sm leading-relaxed border font-medium bg-emerald-100/80 border-emerald-300 text-emerald-900";
+                    boxPembahasan.innerHTML = `<strong>🎉 BENAR (${jawabanDipilih})!</strong><br><span class="text-[11px] md:text-xs mt-1 block opacity-90">${soal.pembahasan}</span>`;
                 } else {
-                    boxSoal.classList.add('border-rose-500', 'bg-rose-50/20');
-                    boxPembahasan.className = "mt-3 p-3 rounded-lg text-xs md:text-sm leading-relaxed border font-medium bg-rose-100/80 border-rose-300 text-rose-900";
-                    boxPembahasan.innerHTML = `<strong>❌ JAWABANMU KURANG TEPAT! (Kamu pilih: ${jawabanDipilih} | Kunci Jawaban: ${kunciJawaban})</strong><br><span class="text-xs mt-1 block">${soal.pembahasan}</span>`;
+                    boxSoal.classList.add('border-rose-500', 'bg-rose-50/30');
+                    boxPembahasan.className = "mt-4 p-3.5 rounded-xl text-xs md:text-sm leading-relaxed border font-medium bg-rose-100/80 border-rose-300 text-rose-900";
+                    boxPembahasan.innerHTML = `<strong>❌ KURANG TEPAT! (Kamu: ${jawabanDipilih} | Kunci: ${kunciJawaban})</strong><br><span class="text-[11px] md:text-xs mt-1 block opacity-90">${soal.pembahasan}</span>`;
                 }
             });
 
@@ -291,9 +312,9 @@
             const skorArea = document.getElementById(`skor_area_${sesiIndex}`);
             skorArea.classList.remove('hidden');
             
-            let warnaSkor = nilaiAngka >= 70 ? "bg-emerald-600 text-white shadow-lg shadow-emerald-200" : "bg-amber-500 text-white shadow-lg shadow-amber-200";
-            skorArea.className = `p-4 rounded-xl text-center font-bold text-sm md:text-base transition-all duration-300 ${warnaSkor}`;
-            skorArea.innerHTML = `🏆 HASIL EVALUASI: Benar ${totalBenar} dari ${totalSoal} Soal | NILAI KAMU: ${nilaiAngka} / 100`;
+            let warnaSkor = nilaiAngka >= 70 ? "bg-emerald-600 text-white shadow-emerald-200" : "bg-amber-500 text-white shadow-amber-200";
+            skorArea.className = `p-4 mt-2 rounded-xl text-center font-bold text-sm md:text-base transition-all duration-300 shadow-lg ${warnaSkor}`;
+            skorArea.innerHTML = `🏆 HASIL: Benar ${totalBenar} dari ${totalSoal} | NILAI KAMU: ${nilaiAngka}/100`;
         }
     </script>
 </body>
